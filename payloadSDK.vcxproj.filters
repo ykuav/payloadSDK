@@ -90,6 +90,9 @@
     <ClInclude Include="PaintSprayingService.h">
       <Filter>头文件</Filter>
     </ClInclude>
+    <ClInclude Include="WaterGunEscapeService.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="dllmain.cpp">
@@ -171,6 +174,9 @@
       <Filter>源文件</Filter>
     </ClCompile>
     <ClCompile Include="PaintSprayingService.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="WaterGunEscapeService.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
   </ItemGroup>

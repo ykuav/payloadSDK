@@ -224,6 +224,7 @@
     <ClInclude Include="SlowDescentDeviceService.h" />
     <ClInclude Include="ThrowerService.h" />
     <ClInclude Include="WaterBranchService.h" />
+    <ClInclude Include="WaterGunEscapeService.h" />
     <ClInclude Include="WaterGunService.h" />
   </ItemGroup>
   <ItemGroup>
@@ -258,6 +259,7 @@
     <ClCompile Include="SlowDescentDeviceService.cpp" />
     <ClCompile Include="ThrowerService.cpp" />
     <ClCompile Include="WaterBranchService.cpp" />
+    <ClCompile Include="WaterGunEscapeService.cpp" />
     <ClCompile Include="WaterGunService.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
