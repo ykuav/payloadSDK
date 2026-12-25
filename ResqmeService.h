@@ -27,6 +27,8 @@ extern "C" {
     RESQMESERVICE_API void ResqmeService_Launch(int index);
     // 安全开关，state=true时打开
     RESQMESERVICE_API void ResqmeService_SafetySwitch(BOOL state);
+    // 蜂鸣器开关，state=true时打开
+    RESQMESERVICE_API void ResqmeService_BuzzerSwitch(BOOL state);
 
     // 回调注册
     // 安全开关打开后，才会能正确获取发射口状态，0x00 在仓（可发射），0x01 空仓，0x02 卡住了

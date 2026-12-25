@@ -18,6 +18,7 @@ static bool isConnected_megaphone = false;
 static bool isConnected_light = false;
 static std::string HttpServerUrl = "http://" + Ip + ":8222";
 static std::vector<RadioCallback> radioCallbacks; // 收音回调函数
+static std::vector<StatusCallback> statusCallbacks; // 状态回调函数
 
 static uint8_t FOURINONE2_LIGHT_SWITCH = 0x01; // 四合一2照明开关
 static uint8_t FOURINONE2_LIGHT_LUMINANCE = 0x02; // 四合一2灯光亮度(0-30)
@@ -62,6 +63,7 @@ static void dataReceive() {
 
             static std::vector<uint8_t> tmp;
             const uint8_t radioTarget[4] = { '[', '4', '0', ']' };
+            const uint8_t statusTarget[4] = { '[','9','9',']' };
 
             for (int i = 0; i < bytesReceived; ++i) {
                 if (recvBuffer[i] == '[') {
@@ -71,6 +73,12 @@ static void dataReceive() {
                         // 收音回调
                         if (std::equal(tmp.begin(), tmp.begin() + 4, radioTarget)) {
                             for (RadioCallback cb : radioCallbacks) {
+                                cb(tmp.data(), tmp.size());
+                            }
+                        }
+                        // 状态回调
+                        if (std::equal(tmp.begin(), tmp.begin() + 4, statusTarget)) {
+                            for (StatusCallback cb : statusCallbacks) {
                                 cb(tmp.data(), tmp.size());
                             }
                         }
@@ -86,6 +94,12 @@ static void dataReceive() {
                 // 收音回调
                 if (std::equal(tmp.begin(), tmp.begin() + 4, radioTarget)) {
                     for (RadioCallback cb : radioCallbacks) {
+                        cb(tmp.data(), tmp.size());
+                    }
+                }
+                // 状态回调
+                if (std::equal(tmp.begin(), tmp.begin() + 4, statusTarget)) {
+                    for (StatusCallback cb : statusCallbacks) {
                         cb(tmp.data(), tmp.size());
                     }
                 }
@@ -197,6 +211,25 @@ void FourInOne2Service_StopTTS() {
     FourInOne2Service_Megaphone_SendData(stopTTS.c_str(), stopTTS.length());
 }
 
+// 设置TTS循环间隔，前缀"[47]"，interval 补零到2位
+void FourInOne2Service_SetTTSLoopInterval(int interval) {
+    const std::string setTTSLoopInterval = "[47]";
+
+    // 限制范围，避免超出2位（按业务实际调整）
+    if (interval < 0) interval = 0;
+    if (interval > 99) interval = 99;
+
+    // 转为2位、不足前面补0
+    std::stringstream hexStream;
+    hexStream << std::setw(2) << std::setfill('0') << std::dec << interval;
+    std::string strInterval = hexStream.str();
+
+    // 拼接前缀 + 2位数字
+    std::string combinedData = setTTSLoopInterval + strInterval;
+
+    FourInOne2Service_Megaphone_SendData(combinedData.c_str(),
+        static_cast<int>(combinedData.length()));
+}
 
 // 上传音频文件
 bool FourInOne2Service_UploadFile(const wchar_t* filePath) {
@@ -314,6 +347,26 @@ void FourInOne2Service_StopPlayAudio() {
     FourInOne2Service_Megaphone_SendData(stopAudioPlay.c_str(), stopAudioPlay.length());
 }
 
+void FourInOne2Service_SetAudioLoopInterval(int interval)
+{
+    const std::string setAudioLoopInterval = "[48]";
+
+    // 限制范围，避免超出2位（按业务实际调整）
+    if (interval < 0) interval = 0;
+    if (interval > 99) interval = 99;
+
+    // 转为2位、不足前面补0
+    std::stringstream hexStream;
+    hexStream << std::setw(2) << std::setfill('0') << std::dec << interval;
+    std::string strInterval = hexStream.str();
+
+    // 拼接前缀 + 2位数字
+    std::string combinedData = setAudioLoopInterval + strInterval;
+
+    FourInOne2Service_Megaphone_SendData(combinedData.c_str(),
+        static_cast<int>(combinedData.length()));
+}
+
 // 播放警报
 void FourInOne2Service_PlayAlarm() {
     FourInOne2Service_StopPlayAlarm();
@@ -342,6 +395,10 @@ void FourInOne2Service_StopRadio() {
 
 void FourInOne2Service_RegisterRadioCallback(RadioCallback callback) {
     radioCallbacks.push_back(callback);
+}
+
+void FourInOne2Service_RegisterStatusCallback(StatusCallback callback) {
+    statusCallbacks.push_back(callback);
 }
 
 // 灯消息接收缓冲区重置初始化

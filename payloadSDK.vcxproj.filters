@@ -84,6 +84,12 @@
     <ClInclude Include="CargoBoxService.h">
       <Filter>头文件</Filter>
     </ClInclude>
+    <ClInclude Include="EMNetGunService.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="PaintSprayingService.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="dllmain.cpp">
@@ -159,6 +165,12 @@
       <Filter>源文件</Filter>
     </ClCompile>
     <ClCompile Include="CargoBoxService.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="EMNetGunService.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="PaintSprayingService.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
   </ItemGroup>

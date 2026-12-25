@@ -14,6 +14,8 @@
 typedef void(__stdcall* LightCallback)(uint8_t* data, int length);
 // 收音回调函数类型定义
 typedef void(__stdcall* RadioCallback)(uint8_t* data, int length);
+// 收音回调函数类型定义
+typedef void(__stdcall* StatusCallback)(uint8_t* data, int length);
 
 extern "C" {
     // 清理
@@ -35,6 +37,8 @@ extern "C" {
     FOURINONE2SERVICE_API void FourInOne2Service_PlayTTS(int voiceType, int loop, const char* text);
     // 停止文字转语音播放
     FOURINONE2SERVICE_API void FourInOne2Service_StopTTS();
+    // 设置文字转语音循环播放的时间间隔
+    FOURINONE2SERVICE_API void FourInOne2Service_SetTTSLoopInterval(int interval);
     // 上传音频文件
     FOURINONE2SERVICE_API bool FourInOne2Service_UploadFile(const wchar_t* filePath);
     // 获取音频文件
@@ -45,6 +49,8 @@ extern "C" {
     FOURINONE2SERVICE_API void FourInOne2Service_PlayAudio(const char* audioName, int loop);
     // 停止播放音频文件
     FOURINONE2SERVICE_API void FourInOne2Service_StopPlayAudio();
+    // 设置循环播放音频文件的时间间隔
+    FOURINONE2SERVICE_API void FourInOne2Service_SetAudioLoopInterval(int interval);
     // 播放警报
     FOURINONE2SERVICE_API void FourInOne2Service_PlayAlarm();
     // 停止播放警报
@@ -74,4 +80,6 @@ extern "C" {
 
     // 回调注册，用于接收收音数据
     FOURINONE2SERVICE_API void FourInOne2Service_RegisterRadioCallback(RadioCallback callback);
+    // 回调注册，用于接收[99]状态数据
+    FOURINONE2SERVICE_API void FourInOne2Service_RegisterStatusCallback(StatusCallback callback);
 }

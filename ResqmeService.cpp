@@ -19,6 +19,7 @@ static bool IsConned = false;
 static uint8_t RESQME_STATUS = 0x31;        // 状态
 static uint8_t RESQME_LUNCH = 0x32;         // 发射
 static uint8_t RESQME_SAFETY_SWITCH = 0x33; // 安全开关
+static uint8_t RESQME_BUZZER_SWITCH = 0x34; // 蜂鸣器开关
 
 static std::vector<ResqmeStateCallback> resqmeStateCallbacks;
 
@@ -194,6 +195,16 @@ void ResqmeService_SafetySwitch(BOOL state) {
     else {
         payload[0] = static_cast<uint8_t>(0x00);
     }
+    msg.SetPayload(payload);
+    ResqmeService_SendData(reinterpret_cast<const char*>(msg.GetMsg().data()), msg.length());
+}
+
+// 蜂鸣器开关，state=true时打开
+void ResqmeService_BuzzerSwitch(BOOL state) {
+    Msg msg;
+    msg.SetMsgId(RESQME_BUZZER_SWITCH);
+    std::vector<uint8_t> payload(1);
+    payload[0] = state ? static_cast<uint8_t>(0x01) : static_cast<uint8_t>(0x00);
     msg.SetPayload(payload);
     ResqmeService_SendData(reinterpret_cast<const char*>(msg.GetMsg().data()), msg.length());
 }

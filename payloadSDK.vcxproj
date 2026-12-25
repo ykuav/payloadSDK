@@ -206,6 +206,7 @@
     <ClInclude Include="CargoBoxService.h" />
     <ClInclude Include="common.h" />
     <ClInclude Include="EmitterService.h" />
+    <ClInclude Include="EMNetGunService.h" />
     <ClInclude Include="ExtinguisherService.h" />
     <ClInclude Include="FourInOne2Service.h" />
     <ClInclude Include="FourInOneService.h" />
@@ -214,6 +215,7 @@
     <ClInclude Include="MegaphoneService.h" />
     <ClInclude Include="LightService.h" />
     <ClInclude Include="OpusWrapper.h" />
+    <ClInclude Include="PaintSprayingService.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="PLLightService.h" />
     <ClInclude Include="PLMsg.h" />
@@ -232,6 +234,7 @@
     <ClCompile Include="common.cpp" />
     <ClCompile Include="dllmain.cpp" />
     <ClCompile Include="EmitterService.cpp" />
+    <ClCompile Include="EMNetGunService.cpp" />
     <ClCompile Include="ExtinguisherService.cpp" />
     <ClCompile Include="FourInOne2Service.cpp" />
     <ClCompile Include="FourInOneService.cpp" />
@@ -241,6 +244,7 @@
     <ClCompile Include="LightService.cpp" />
     <ClCompile Include="MegaphoneService.cpp" />
     <ClCompile Include="OpusWrapper.cpp" />
+    <ClCompile Include="PaintSprayingService.cpp" />
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
