@@ -18,6 +18,7 @@ static bool isConnected_megaphone = false;
 static bool isConnected_light = false;
 static std::string HttpServerUrl = "http://" + Ip + ":8222";
 static std::vector<RadioCallback> radioCallbacks; // 收音回调函数
+static std::vector<StatusCallback> statusCallbacks; // 状态回调函数
 
 static uint8_t FOURINONE2_LIGHT_SWITCH = 0x01; // 四合一2照明开关
 static uint8_t FOURINONE2_LIGHT_LUMINANCE = 0x02; // 四合一2灯光亮度(0-30)
@@ -62,6 +63,7 @@ static void dataReceive() {
 
             static std::vector<uint8_t> tmp;
             const uint8_t radioTarget[4] = { '[', '4', '0', ']' };
+            const uint8_t statusTarget[4] = { '[','9','9',']' };
 
             for (int i = 0; i < bytesReceived; ++i) {
                 if (recvBuffer[i] == '[') {
@@ -71,6 +73,12 @@ static void dataReceive() {
                         // 收音回调
                         if (std::equal(tmp.begin(), tmp.begin() + 4, radioTarget)) {
                             for (RadioCallback cb : radioCallbacks) {
+                                cb(tmp.data(), tmp.size());
+                            }
+                        }
+                        // 状态回调
+                        if (std::equal(tmp.begin(), tmp.begin() + 4, statusTarget)) {
+                            for (StatusCallback cb : statusCallbacks) {
                                 cb(tmp.data(), tmp.size());
                             }
                         }
@@ -86,6 +94,12 @@ static void dataReceive() {
                 // 收音回调
                 if (std::equal(tmp.begin(), tmp.begin() + 4, radioTarget)) {
                     for (RadioCallback cb : radioCallbacks) {
+                        cb(tmp.data(), tmp.size());
+                    }
+                }
+                // 状态回调
+                if (std::equal(tmp.begin(), tmp.begin() + 4, statusTarget)) {
+                    for (StatusCallback cb : statusCallbacks) {
                         cb(tmp.data(), tmp.size());
                     }
                 }
@@ -342,6 +356,10 @@ void FourInOne2Service_StopRadio() {
 
 void FourInOne2Service_RegisterRadioCallback(RadioCallback callback) {
     radioCallbacks.push_back(callback);
+}
+
+void FourInOne2Service_RegisterStatusCallback(StatusCallback callback) {
+    statusCallbacks.push_back(callback);
 }
 
 // 灯消息接收缓冲区重置初始化

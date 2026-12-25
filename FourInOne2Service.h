@@ -14,6 +14,8 @@
 typedef void(__stdcall* LightCallback)(uint8_t* data, int length);
 // 收音回调函数类型定义
 typedef void(__stdcall* RadioCallback)(uint8_t* data, int length);
+// 收音回调函数类型定义
+typedef void(__stdcall* StatusCallback)(uint8_t* data, int length);
 
 extern "C" {
     // 清理
@@ -74,4 +76,6 @@ extern "C" {
 
     // 回调注册，用于接收收音数据
     FOURINONE2SERVICE_API void FourInOne2Service_RegisterRadioCallback(RadioCallback callback);
+    // 回调注册，用于接收[99]状态数据
+    FOURINONE2SERVICE_API void FourInOne2Service_RegisterStatusCallback(StatusCallback callback);
 }
